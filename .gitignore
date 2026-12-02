@@ -20,7 +20,7 @@ datasets/**/*.npy
 datasets/**/*.npz
 datasets/**/*.pcap
 datasets/**/*.csi
-!datasets/lab_poc/.gitkeep
+!datasets/raw/.gitkeep
 *.pt
 *.pth
 *.onnx

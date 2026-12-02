@@ -37,7 +37,7 @@ A plataforma combina duas modalidades complementares:
 ```text
 .
 ├── datasets/
-│   └── lab_poc/                               # Datasets rotulados de bancada e piloto (0 a 5+ pessoas)
+│   └── raw/                                   # Datasets CSI coletados e rotulados (0 a 5+ pessoas)
 ├── docs/
 │   ├── architecture/                          # Especificação técnica e relatórios de arquitetura/viabilidade
 │   │   ├── documento_descricao_projeto_whofi.pdf
@@ -74,7 +74,7 @@ Conforme a análise técnica em [`Relatório Técnico`](docs/architecture/Relat%
 | Componente | Papel | Hardware / Configuração | Métrica / Saída |
 | :--- | :--- | :--- | :--- |
 | **Transmissor (TX)** | Iluminador RF estável | **TP-Link Archer AX11000 / GX90** (banda dedicada) ou **ESP32** | Quadros UDP / ICMP / ESP-NOW (20–50 Hz) |
-| **Receptor (RX) — PoC** | Captura de camada física (PoC) | **ESP32 / ESP32-S3** (`firmware/arduino IDE/` / [espressif/esp-csi](https://github.com/espressif/esp-csi)) | Vetor bruto I/Q via UART binária (`921600 bps`) |
+| **Receptor (RX) — ESP32** | Captura de camada física | **ESP32 / ESP32-S3** (`firmware/arduino IDE/` / [espressif/esp-csi](https://github.com/espressif/esp-csi)) | Vetor bruto I/Q via UART binária (`921600 bps`) |
 | **Receptor (RX) — Multi-Zona** | Captura Wi-Fi 6 em múltiplas zonas | Estações Linux (Ubuntu + **PicoScenes**) com placas **Intel AX200/AX210** | Matrizes CSI em 5 GHz (802.11ax) |
 | **Servidor de Registro** | Ingestão e fusão | Script Python (`src/collector/` e `src/processing/`) | Séries temporais e CSVs rotulados |
 | **Câmeras / Webcams** | Validação (*Ground Truth*) | Webcams USB ou Câmeras IP (ONVIF/RTSP) | Contagem de referência / ROI |
@@ -129,9 +129,9 @@ Conforme o [`Guia Técnico de Requisitos de Rede Wi-Fi CSI`](docs/hardware/guia_
 
 ---
 
-## 6. Guia Rápido de Execução (PoC com ESP32)
+## 6. Guia Rápido de Execução (ESP32)
 
-### Opção A — Fluxo PoC via Arduino IDE (Protocolo Binário UART)
+### Opção A — Fluxo via Arduino IDE (Protocolo Binário UART)
 1. Instale as dependências Python necessárias (`pyserial`, `numpy`, `matplotlib`).
 2. Abra [`firmware/arduino IDE/codigo_csi_binario_uart_v2/codigo_csi_binario_uart_v2.ino`](firmware/arduino%20IDE/codigo_csi_binario_uart_v2/codigo_csi_binario_uart_v2.ino) na Arduino IDE, configure `ssid` e `password` da sua rede de teste e grave na ESP32.
 3. Calibre empiricamente os limiares de variância do seu ambiente:
