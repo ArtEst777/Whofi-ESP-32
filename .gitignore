@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ESP-IDF / C / C++
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Datasets & large binary outputs
+datasets/**/*.csv
+dataset_csi_*.csv
+datasets/**/*.npy
+datasets/**/*.npz
+datasets/**/*.pcap
+datasets/**/*.csi
+!datasets/lab_poc/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+~$*.docx
